@@ -12,6 +12,7 @@
     "backup": "node scripts/backup.js",
     "restore": "node scripts/restore.js",
     "reset-password": "node scripts/reset-admin-password.js",
+    "generate-secret": "node scripts/generate-secret.js",
     "build": "echo 'No build step required'",
     "vercel-build": "npm run migrate:postgres"
   },
