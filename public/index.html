@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABC - Association Université Paris 1 Panthéon-Sorbonne</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Écran de chargement avec animation 3D -->
+    <div id="loader" class="loader-screen">
+        <div class="loader-content">
+            <div class="logo-3d-container">
+                <div class="logo-3d">
+                    <div class="cube">
+                        <div class="face front">S</div>
+                        <div class="face back">C</div>
+                        <div class="face top">A</div>
+                        <div class="face bottom">B</div>
+                        <div class="face left">S</div>
+                        <div class="face right">A</div>
+                    </div>
+                </div>
+            </div>
+            <h1 class="loader-title">Association SABC</h1>
+            <p class="loader-subtitle">Université Paris 1 Panthéon-Sorbonne</p>
+            <div class="loader-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation principale -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="logo-text">
+                        <h1>SABC Association</h1>
+                        <p>Université Paris 1 Panthéon-Sorbonne</p>
+                    </div>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#actualites" class="nav-link active" data-section="actualites">
+                            <span class="nav-icon">📰</span>
+                            <span>Actualités</span>
+                        </a></li>
+                        <li><a href="#apropos" class="nav-link" data-section="apropos">
+                            <span class="nav-icon">🏛️</span>
+                            <span>À propos</span>
+                        </a></li>
+                        <li><a href="#trombinoscope" class="nav-link" data-section="trombinoscope">
+                            <span class="nav-icon">👥</span>
+                            <span>Trombinoscope</span>
+                        </a></li>
+                        <li><a href="#contact" class="nav-link" data-section="contact">
+                            <span class="nav-icon">✉️</span>
+                            <span>Contact</span>
+                        </a></li>
+                    </ul>
+                </nav>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <!-- Section Actualités -->
+        <section id="actualites" class="section active">
+            <div class="content-container">
+                <div class="section-header">
+                    <h2 class="section-title">Actualités</h2>
+                    <p class="section-subtitle">Les dernières nouvelles de notre association</p>
+                </div>
+                
+                <div class="news-featured">
+                    <article class="featured-article">
+                        <div class="featured-image">
+                            <img id="featuredImage" src="" alt="Événement principal">
+                            <div class="featured-badge">À la une</div>
+                        </div>
+                        <div class="featured-content" id="defaultFeaturedContent">
+                            <span class="article-date">15 Juillet 2025</span>
+                            <h3>Assemblée Générale Annuelle 2025</h3>
+                            <p>L'assemblée générale annuelle de l'association SABC se tiendra dans le prestigieux amphithéâtre Richelieu de la Sorbonne. Un moment crucial pour définir les orientations futures de notre association.</p>
+                            <a href="/article.html?id=0" class="btn btn-primary">En savoir plus</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="news-grid">
+                    <article class="news-card modern">
+                        <div class="card-image">
+                            <img id="newsImage1" src="" alt="Projet">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-date">10 Juillet 2025</span>
+                            <h3>Nouveau Projet Communautaire</h3>
+                            <p>Lancement d'un projet innovant en partenariat avec l'université pour améliorer la vie étudiante sur le campus.</p>
+                            <a href="/article.html?id=1" class="card-link">Lire la suite →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card modern">
+                        <div class="card-image">
+                            <img id="newsImage2" src="" alt="Collecte">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-date">5 Juillet 2025</span>
+                            <h3>Gala de Bienfaisance</h3>
+                            <p>Un événement prestigieux au cœur de Paris pour soutenir nos actions caritatives et nos projets étudiants.</p>
+                            <a href="/article.html?id=2" class="card-link">Lire la suite →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card modern">
+                        <div class="card-image">
+                            <img id="newsImage3" src="" alt="Conférence">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-date">28 Juin 2025</span>
+                            <h3>Cycle de Conférences</h3>
+                            <p>Rencontres avec des personnalités éminentes du monde académique et professionnel.</p>
+                            <a href="/article.html?id=3" class="card-link">Lire la suite →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section À propos -->
+        <section id="apropos" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">À propos de nous</h2>
+                    <p class="section-subtitle">Notre histoire, notre mission, nos valeurs</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-intro">
+                        <h3>Excellence et Tradition</h3>
+                        <p class="lead">Fondée au sein de l'Université Paris 1 Panthéon-Sorbonne, l'association SABC incarne les valeurs d'excellence académique et d'engagement citoyen qui font la renommée de notre institution.</p>
+                    </div>
+
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <div class="about-icon">🎓</div>
+                            <h4>Notre Mission</h4>
+                            <p>Promouvoir l'excellence académique et créer des ponts entre le monde universitaire et la société civile à travers des projets innovants et inclusifs.</p>
+                        </div>
+
+                        <div class="about-card">
+                            <div class="about-icon">🤝</div>
+                            <h4>Nos Valeurs</h4>
+                            <p>Intégrité, solidarité, innovation et excellence sont les piliers qui guident chacune de nos actions et définissent notre identité associative.</p>
+                        </div>
+
+                        <div class="about-card">
+                            <div class="about-icon">🌟</div>
+                            <h4>Notre Vision</h4>
+                            <p>Devenir une référence incontournable dans le paysage associatif universitaire français, en cultivant l'esprit d'initiative et le leadership étudiant.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="500">0</div>
+                            <div class="stat-label">Membres actifs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="50">0</div>
+                            <div class="stat-label">Projets réalisés</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="15">0</div>
+                            <div class="stat-label">Années d'existence</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="1000">0</div>
+                            <div class="stat-label">Étudiants impactés</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Trombinoscope -->
+        <section id="trombinoscope" class="section">
+            <div class="content-container">
+                <div class="section-header">
+                    <h2 class="section-title">Notre Équipe</h2>
+                    <p class="section-subtitle">Les visages derrière notre mission</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="member-card elegant">
+                        <div class="member-image">
+                            <img id="memberImage1" src="" alt="Marie Leclerc">
+                            <div class="member-overlay">
+                                <div class="social-links">
+                                    <a href="#" aria-label="LinkedIn">in</a>
+                                    <a href="#" aria-label="Email">@</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Marie Leclerc</h3>
+                            <p class="member-role">Présidente</p>
+                            <p class="member-bio">Doctorante en sciences politiques, passionnée par l'engagement associatif et le développement durable.</p>
+                        </div>
+                    </div>
+
+                    <div class="member-card elegant">
+                        <div class="member-image">
+                            <img id="memberImage2" src="" alt="Pierre Dubois">
+                            <div class="member-overlay">
+                                <div class="social-links">
+                                    <a href="#" aria-label="LinkedIn">in</a>
+                                    <a href="#" aria-label="Email">@</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Pierre Dubois</h3>
+                            <p class="member-role">Vice-Président</p>
+                            <p class="member-bio">Master en gestion de projet, expert en coordination d'événements universitaires d'envergure.</p>
+                        </div>
+                    </div>
+
+                    <div class="member-card elegant">
+                        <div class="member-image">
+                            <img id="memberImage3" src="" alt="Sophie Martin">
+                            <div class="member-overlay">
+                                <div class="social-links">
+                                    <a href="#" aria-label="LinkedIn">in</a>
+                                    <a href="#" aria-label="Email">@</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Sophie Martin</h3>
+                            <p class="member-role">Trésorière</p>
+                            <p class="member-bio">Étudiante en finance, elle assure une gestion rigoureuse et transparente de nos ressources.</p>
+                        </div>
+                    </div>
+
+                    <div class="member-card elegant">
+                        <div class="member-image">
+                            <img id="memberImage4" src="" alt="Jean Rousseau">
+                            <div class="member-overlay">
+                                <div class="social-links">
+                                    <a href="#" aria-label="LinkedIn">in</a>
+                                    <a href="#" aria-label="Email">@</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Jean Rousseau</h3>
+                            <p class="member-role">Secrétaire Général</p>
+                            <p class="member-bio">Juriste de formation, il veille au bon fonctionnement administratif de l'association.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section id="contact" class="section">
+            <div class="content-container">
+                <div class="section-header">
+                    <h2 class="section-title">Contactez-nous</h2>
+                    <p class="section-subtitle">Nous sommes à votre écoute</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="contact-info-modern">
+                        <h3>Restons en contact</h3>
+                        <p class="contact-intro">N'hésitez pas à nous contacter pour toute question, suggestion ou collaboration.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item modern">
+                                <div class="contact-icon">📍</div>
+                                <div>
+                                    <h4>Adresse</h4>
+                                    <p data-contact="address">12 Place du Panthéon<br>75005 Paris, France</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item modern">
+                                <div class="contact-icon">📞</div>
+                                <div>
+                                    <h4>Téléphone</h4>
+                                    <p data-contact="phone">+33 1 44 07 80 00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item modern">
+                                <div class="contact-icon">✉️</div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p data-contact="email">contact@sabc-paris1.fr</p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-modern">
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="name" name="name" required>
+                                    <label for="name">Nom complet</label>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <input type="email" id="email" name="email" required>
+                                    <label for="email">Email</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="text" id="subject" name="subject" required>
+                                <label for="subject">Sujet</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                                <label for="message">Message</label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <span>Envoyer le message</span>
+                                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SABC Association</h4>
+                    <p>Excellence, Tradition et Innovation au service de la communauté universitaire.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#actualites">Actualités</a></li>
+                        <li><a href="#apropos">À propos</a></li>
+                        <li><a href="#trombinoscope">Équipe</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Université</h4>
+                    <ul>
+                        <li><a href="https://www.pantheonsorbonne.fr" target="_blank">Paris 1 Panthéon-Sorbonne</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SABC Association - Université Paris 1 Panthéon-Sorbonne. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour afficher les informations de contact -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <button class="modal-close" onclick="closeContactModal()">&times;</button>
+            <div class="modal-header">
+                <h3>Informations de contact</h3>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info-item">
+                    <span class="contact-label">Nom :</span>
+                    <span id="modalMemberName" class="contact-value"></span>
+                </div>
+                <div class="contact-info-item">
+                    <span class="contact-label">Rôle :</span>
+                    <span id="modalMemberRole" class="contact-value"></span>
+                </div>
+                <div class="contact-info-item">
+                    <span class="contact-label">Email :</span>
+                    <a id="modalMemberEmail" class="contact-value email-link" href=""></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

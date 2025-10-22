@@ -1,0 +1,111 @@
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║          🎓 SABC BLOG - AIDE-MÉMOIRE RAPIDE 🎓          ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────┐
+│  🔑 IDENTIFIANTS ADMIN                                    │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  URL       : http://localhost:3000/admin                 │
+│  Username  : admin                                        │
+│  Password  : Admin2025!                                   │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────┐
+│  🚀 DÉMARRAGE RAPIDE                                      │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  1. Ouvrir PowerShell dans le dossier du projet          │
+│  2. Lancer: npm run dev                                   │
+│  3. Ouvrir: http://localhost:3000/admin                  │
+│  4. Se connecter avec les identifiants ci-dessus         │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────┐
+│  ⚡ COMMANDES ESSENTIELLES                                │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  npm run dev              → Démarrer serveur (dev)        │
+│  npm start                → Démarrer serveur (prod)       │
+│  npm run reset-password   → Réinitialiser mot de passe   │
+│  npm run backup           → Créer sauvegarde              │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────┐
+│  🔄 CHANGER LE MOT DE PASSE                               │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  Méthode 1 (Rapide) :                                     │
+│  npm run reset-password NouveauMotDePasse                 │
+│                                                           │
+│  Méthode 2 (Via .env) :                                   │
+│  1. Ouvrir .env                                           │
+│  2. Modifier ADMIN_PASSWORD=NouveauMotDePasse             │
+│  3. Supprimer database\sabc.db                            │
+│  4. Relancer: npm run dev                                 │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────┐
+│  🆘 DÉPANNAGE RAPIDE                                      │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  Mot de passe ne marche pas ?                             │
+│  → npm run reset-password Admin2025!                      │
+│                                                           │
+│  Serveur ne démarre pas ?                                 │
+│  → Vérifier si port 3000 est libre                        │
+│  → Get-Process node | Stop-Process                        │
+│                                                           │
+│  Session expirée ?                                         │
+│  → Reconnectez-vous simplement                            │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────┐
+│  📁 FICHIERS IMPORTANTS                                   │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  .env                          → Configuration (SECRET!)  │
+│  database/sabc.db              → Base de données          │
+│  CREDENTIALS.md                → Guide sécurité complet   │
+│  DOCUMENTATION_COMPLETE.md     → Documentation complète   │
+│  RESUME_MOT_DE_PASSE.md        → Résumé détaillé          │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────┐
+│  ⚠️  SÉCURITÉ - À RETENIR                                 │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  ✅ Ne JAMAIS commiter .env sur GitHub                    │
+│  ✅ Changer mot de passe tous les 3 mois                  │
+│  ✅ Utiliser HTTPS en production                          │
+│  ✅ Faire des sauvegardes régulières                      │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────┐
+│  📊 URLS DU SITE                                          │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  Site public   : http://localhost:3000                    │
+│  Admin login   : http://localhost:3000/admin/login        │
+│  Admin panel   : http://localhost:3000/admin              │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║   🎉 TOUT EST PRÊT ! Lancez "npm run dev" et c'est       ║
+║      parti ! Le site démarre sur http://localhost:3000   ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+Dernière mise à jour : 18 octobre 2025
+Mot de passe actuel  : Admin2025!

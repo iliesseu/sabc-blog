@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration SABC</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SABC Admin</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-section="dashboard">
+                    <a href="#dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Tableau de bord</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="articles">
+                    <a href="#articles">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Actualités</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="members">
+                    <a href="#members">
+                        <i class="fas fa-users"></i>
+                        <span>Équipe</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="settings">
+                    <a href="#settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Paramètres</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="currentUser">Admin</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Déconnexion
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Tableau de bord</h1>
+                </div>
+                <div class="header-right">
+                    <button class="refresh-btn" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <a href="/" target="_blank" class="view-site-btn">
+                        <i class="fas fa-external-link-alt"></i>
+                        Voir le site
+                    </a>
+                </div>
+            </header>
+            
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalArticles">0</h3>
+                                <p>Articles totaux</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalViews">0</h3>
+                                <p>Vues totales</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalMembers">0</h3>
+                                <p>Membres équipe</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="publishedArticles">0</h3>
+                                <p>Articles publiés</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>Articles récents</h3>
+                            <div id="recentArticles" class="recent-items"></div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Actions rapides</h3>
+                            <div class="quick-actions">
+                                <button class="quick-action-btn" onclick="showSection('articles'); openArticleModal()">
+                                    <i class="fas fa-plus"></i>
+                                    Nouvel article
+                                </button>
+                                <button class="quick-action-btn" onclick="showSection('members'); openMemberModal()">
+                                    <i class="fas fa-user-plus"></i>
+                                    Nouveau membre
+                                </button>
+                                <button class="quick-action-btn" onclick="window.open('/', '_blank')">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Voir le site
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Articles Section -->
+                <section id="articles" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Gestion des actualités</h2>
+                            <p>Créez, modifiez et gérez vos articles</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openArticleModal()">
+                            <i class="fas fa-plus"></i>
+                            Nouvel article
+                        </button>
+                    </div>
+                    
+                    <div class="articles-container">
+                        <div class="articles-filters">
+                            <button class="filter-btn active" data-filter="all">Tous</button>
+                            <button class="filter-btn" data-filter="published">Publiés</button>
+                            <button class="filter-btn" data-filter="draft">Brouillons</button>
+                        </div>
+                        
+                        <div id="articlesList" class="articles-list"></div>
+                    </div>
+                </section>
+                
+                <!-- Members Section -->
+                <section id="members" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Gestion de l'équipe</h2>
+                            <p>Gérez les membres de votre association</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openMemberModal()">
+                            <i class="fas fa-plus"></i>
+                            Nouveau membre
+                        </button>
+                    </div>
+                    
+                    <div id="membersList" class="members-grid"></div>
+                </section>
+                
+                <!-- Settings Section -->
+                <section id="settings" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Paramètres</h2>
+                            <p>Configuration du site et de l'administration</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Informations du site</h3>
+                            <form id="siteConfigForm">
+                                <div class="form-group">
+                                    <label>Nom du site</label>
+                                    <input type="text" id="siteName" value="SABC Association">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea id="siteDescription" rows="3">Association étudiante de l'Université Paris 1 Panthéon-Sorbonne</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email de contact</label>
+                                    <input type="email" id="contactEmail" value="contact@sabc-paris1.fr">
+                                </div>
+                                <div class="form-group">
+                                    <label>Téléphone</label>
+                                    <input type="tel" id="contactPhone" value="+33 1 44 07 80 00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Adresse</label>
+                                    <textarea id="contactAddress" rows="2">12 Place du Panthéon
+75005 Paris, France</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3>Sécurité</h3>
+                            <form id="passwordForm">
+                                <div class="form-group">
+                                    <label>Ancien mot de passe</label>
+                                    <input type="password" id="oldPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nouveau mot de passe</label>
+                                    <input type="password" id="newPassword" required minlength="4">
+                                </div>
+                                <button type="submit" class="btn btn-warning">Changer le mot de passe</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Article Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="articleModalTitle">Nouvel article</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="articleForm">
+                    <input type="hidden" id="articleId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="articleTitle">Titre *</label>
+                            <input type="text" id="articleTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="articleAuthor">Auteur</label>
+                            <input type="text" id="articleAuthor" placeholder="SABC Association">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="articleExcerpt">Résumé</label>
+                        <textarea id="articleExcerpt" rows="2" placeholder="Résumé de l'article..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="articleContent">Contenu *</label>
+                        <textarea id="articleContent" rows="10" required placeholder="Contenu de l'article..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div class="image-upload-area" id="articleImageUpload">
+                            <input type="file" id="articleImageFile" accept="image/*">
+                            <img class="image-preview" id="articleImagePreview" alt="Preview">
+                            <div class="upload-placeholder" id="articleUploadPlaceholder">
+                                <i class="fas fa-image"></i>
+                                <p>Cliquez ou glissez une image ici</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="articlePublished" checked>
+                                <span class="checkmark"></span>
+                                Publier l'article
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="articleFeatured">
+                                <span class="checkmark"></span>
+                                Mettre à la une
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-cancel">Annuler</button>
+                <button type="submit" form="articleForm" class="btn btn-primary">Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Member Modal -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="memberModalTitle">Nouveau membre</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="memberForm">
+                    <input type="hidden" id="memberId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memberName">Nom complet *</label>
+                            <input type="text" id="memberName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberRole">Rôle *</label>
+                            <input type="text" id="memberRole" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="memberBio">Biographie</label>
+                        <textarea id="memberBio" rows="3" placeholder="Description du membre..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Photo de profil</label>
+                        <div class="image-upload-area" id="memberImageUpload">
+                            <input type="file" id="memberImageFile" accept="image/*">
+                            <img class="image-preview" id="memberImagePreview" alt="Preview">
+                            <div class="upload-placeholder" id="memberUploadPlaceholder">
+                                <i class="fas fa-user"></i>
+                                <p>Cliquez ou glissez une photo ici</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memberEmail">Email</label>
+                            <input type="email" id="memberEmail">
+                        </div>
+                        <div class="form-group">
+                            <label for="memberLinkedin">LinkedIn</label>
+                            <input type="url" id="memberLinkedin" placeholder="https://linkedin.com/in/...">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="memberOrder">Ordre d'affichage</label>
+                        <input type="number" id="memberOrder" min="0" value="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-cancel">Annuler</button>
+                <button type="submit" form="memberForm" class="btn btn-primary">Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/api-client.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

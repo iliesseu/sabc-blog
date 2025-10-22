@@ -1,0 +1,165 @@
+# ============================================
+# FICHIERS SENSIBLES ET CONFIDENTIELS
+# ============================================
+
+# Variables d'environnement (CRITIQUE)
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+
+# Base de données locale (SQLite)
+database/*.db
+database/*.db-journal
+database/*.db-shm
+database/*.db-wal
+*.sqlite
+*.sqlite3
+
+# Backups (peuvent contenir données sensibles)
+backups/
+*.backup
+*.sql
+*.dump
+
+# ============================================
+# DÉPENDANCES ET MODULES
+# ============================================
+
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Package manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ============================================
+# FICHIERS TEMPORAIRES ET CACHE
+# ============================================
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.parcel-cache/
+.npm/
+.eslintcache
+.stylelintcache
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# UPLOADS ET MÉDIAS (LOCAL)
+# ============================================
+
+# Uploads locaux (si Cloudinary pas configuré)
+public/uploads/*
+!public/uploads/.gitkeep
+uploads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.svg
+
+# Exception: garder les images de démo
+!public/uploads/demo-*.jpg
+!public/uploads/placeholder-*.png
+
+# ============================================
+# ENVIRONNEMENTS DE DÉVELOPPEMENT
+# ============================================
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.fleet/
+.DS_Store
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================
+# BUILD ET PRODUCTION
+# ============================================
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+
+# Vercel
+.vercel
+.vercel/*
+
+# ============================================
+# TESTS ET COVERAGE
+# ============================================
+
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# ============================================
+# DOCUMENTATION SENSIBLE
+# ============================================
+
+# Documents avec credentials (IMPORTANT)
+CREDENTIALS.md
+NOUVEAU_MOT_DE_PASSE.md
+RESUME_MOT_DE_PASSE.md
+credentials.txt
+passwords.txt
+
+# Fichiers personnels
+TODO.md
+NOTES.md
+nul
+
+# ============================================
+# EXCEPTIONS (Fichiers à GARDER)
+# ============================================
+
+# Garder les fichiers example
+!.env.example
+!database/.gitkeep
+
+# Garder la documentation publique
+!README.md
+!DOCUMENTATION_COMPLETE.md
+!MIGRATION_GUIDE.md
+!AIDE_MEMOIRE.txt
+!CLAUDE.md

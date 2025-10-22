@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - SABC Association</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .article-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            padding: 6rem 0 4rem;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .article-header .container {
+            max-width: 900px;
+        }
+        
+        .article-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .article-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .article-excerpt {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .article-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .article-featured-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 56, 110, 0.15);
+        }
+        
+        .article-body {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 56, 110, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-content h2 {
+            font-size: 2rem;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .article-content h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .article-content ul, .article-content ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+        
+        .article-content li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .article-content blockquote {
+            border-left: 4px solid var(--primary-orange);
+            padding-left: 2rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+        
+        .article-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--light-gray);
+            margin-top: 3rem;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            gap: 0.75rem;
+            color: var(--primary-orange);
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .share-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .share-button:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .related-articles {
+            margin-top: 4rem;
+        }
+        
+        .related-articles h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-blue);
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-excerpt {
+                font-size: 1.1rem;
+            }
+            
+            .article-featured-image {
+                height: 300px;
+            }
+            
+            .article-body {
+                padding: 2rem;
+            }
+            
+            .article-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="logo-text">
+                        <h1>SABC Association</h1>
+                        <p>Université Paris 1 Panthéon-Sorbonne</p>
+                    </div>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="/" class="nav-link">
+                            <span class="nav-icon">🏠</span>
+                            <span>Accueil</span>
+                        </a></li>
+                        <li><a href="/#actualites" class="nav-link">
+                            <span class="nav-icon">📰</span>
+                            <span>Actualités</span>
+                        </a></li>
+                        <li><a href="/#apropos" class="nav-link">
+                            <span class="nav-icon">🏛️</span>
+                            <span>À propos</span>
+                        </a></li>
+                        <li><a href="/#trombinoscope" class="nav-link">
+                            <span class="nav-icon">👥</span>
+                            <span>Trombinoscope</span>
+                        </a></li>
+                        <li><a href="/#contact" class="nav-link">
+                            <span class="nav-icon">✉️</span>
+                            <span>Contact</span>
+                        </a></li>
+                    </ul>
+                </nav>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Article Header -->
+    <div class="article-header">
+        <div class="container">
+            <div class="article-meta">
+                <span>📅 <span id="articleDate">Date de publication</span></span>
+                <span>👤 <span id="articleAuthor">Auteur</span></span>
+                <span>📚 <span id="articleCategory">Catégorie</span></span>
+            </div>
+            <h1 class="article-title" id="articleTitle">Titre de l'article</h1>
+            <p class="article-excerpt" id="articleExcerpt">Description courte de l'article</p>
+        </div>
+    </div>
+
+    <!-- Article Content -->
+    <main class="article-container">
+        <img id="articleImage" src="" alt="Image de l'article" class="article-featured-image">
+        
+        <article class="article-body">
+            <div class="article-content" id="articleContent">
+                <!-- Le contenu complet de l'article sera injecté ici -->
+            </div>
+            
+            <div class="article-actions">
+                <a href="/" class="back-button">
+                    ← Retour aux actualités
+                </a>
+                <div class="share-buttons">
+                    <a href="#" class="share-button" title="Partager sur Facebook">f</a>
+                    <a href="#" class="share-button" title="Partager sur Twitter">𝕏</a>
+                    <a href="#" class="share-button" title="Partager sur LinkedIn">in</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Articles similaires -->
+        <section class="related-articles">
+            <h2>Articles similaires</h2>
+            <div class="related-grid" id="relatedArticles">
+                <!-- Les articles similaires seront chargés ici -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SABC Association</h4>
+                    <p>Association étudiante de l'Université Paris 1 Panthéon-Sorbonne dédiée à l'excellence académique et au développement personnel de nos membres.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="/">Accueil</a></li>
+                        <li><a href="/#actualites">Actualités</a></li>
+                        <li><a href="/#apropos">À propos</a></li>
+                        <li><a href="/#trombinoscope">Trombinoscope</a></li>
+                        <li><a href="/#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📍 12 Place du Panthéon, 75005 Paris</li>
+                        <li>📧 contact@sabc-paris1.fr</li>
+                        <li>📞 +33 1 44 07 80 00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SABC Association - Université Paris 1 Panthéon-Sorbonne. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/article.js"></script>
+</body>
+</html>
